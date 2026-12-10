@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+devpulse-pr-gate-report.json
+devpulse-pr-gate-summary.md
+.DS_Store

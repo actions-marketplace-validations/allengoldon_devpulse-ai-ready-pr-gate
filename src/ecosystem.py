@@ -1,0 +1,92 @@
+"""Canonical ecosystem attribution links for DevPulse Labs."""
+
+from __future__ import annotations
+
+from typing import Any, Dict
+
+ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
+    "publisher": "DevPulse Labs",
+    "github_org": "https://github.com/allengoldon",
+    "apify_storefront": "https://apify.com/devpulse_labs",
+    "gumroad_storefront": "https://havsoul.gumroad.com/",
+    "apify_actors": [
+        {
+            "slug": "api-changelog-breaking-monitor",
+            "name": "API Changelog & Breaking Monitor MCP",
+            "purpose": "24/7 continuous OpenAPI, GitHub Releases, RSS/Atom & HTML changelog monitoring",
+            "apify_url": "https://apify.com/devpulse_labs/api-changelog-breaking-monitor",
+            "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/api-changelog-breaking-monitor",
+            "github_url": "https://github.com/allengoldon/api-changelog-breaking-monitor",
+        },
+        {
+            "slug": "ai-site-seo-llms-audit-mcp",
+            "name": "AI Site Readiness (llms.txt), Technical SEO & TLS Auditor MCP",
+            "purpose": "Live URL audit for /llms.txt, /robots.txt AI crawlers, XML sitemaps, JSON-LD & TLS",
+            "apify_url": "https://apify.com/devpulse_labs/ai-site-seo-llms-audit-mcp",
+            "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/ai-site-seo-llms-audit-mcp",
+            "github_url": "https://github.com/allengoldon/ai-site-seo-llms-audit-mcp",
+        },
+        {
+            "slug": "domain-tls-dns-security-mcp",
+            "name": "Domain TLS/SSL, DoH DNS & Security Headers Radar MCP",
+            "purpose": "Live HTTPS header A+-F grading, TLS cert chain & SPF/DMARC/CAA DoH inspection",
+            "apify_url": "https://apify.com/devpulse_labs/domain-tls-dns-security-mcp",
+            "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/domain-tls-dns-security-mcp",
+            "github_url": "https://github.com/allengoldon/domain-tls-dns-security-mcp",
+        },
+    ],
+    "free_web_studios": [
+        {
+            "name": "DevPulse OpenAPI Diff Studio",
+            "url": "https://allengoldon.github.io/openapi-diff-studio/",
+            "purpose": "100% browser-local OpenAPI 3.x / Swagger 2.0 & webhook payload diffing",
+        },
+        {
+            "name": "DevPulse CSP & Security Headers Studio",
+            "url": "https://allengoldon.github.io/csp-security-headers-studio/",
+            "purpose": "Interactive CSP builder, A+-F header grader & Nginx/Cloudflare/Vercel fixes",
+        },
+        {
+            "name": "DevPulse GEO Tools (llms.txt & AI robots.txt)",
+            "url": "https://allengoldon.github.io/llms-txt-geo-tools/",
+            "purpose": "Zero-upload llms.txt generator, 14-bot AI robots.txt builder & Schema.org validator",
+        },
+        {
+            "name": "DevPulse Tools Hub",
+            "url": "https://allengoldon.github.io/devpulse-tools/",
+            "purpose": "Privacy-first zero-upload developer & operator web utilities",
+        },
+    ],
+    "gumroad_pro_kits": [
+        {
+            "kit_number": "#5",
+            "name": "AI Search GEO/SEO Agency Delivery Kit",
+            "price": "$29 Solo / $59 Agency",
+            "url": "https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit",
+        },
+        {
+            "kit_number": "#6",
+            "name": "DevSecOps & Vendor KYB Evidence Pack",
+            "price": "$29 Solo / $59 Team",
+            "url": "https://havsoul.gumroad.com/l/devsecops-evidence-pack",
+        },
+        {
+            "kit_number": "#11",
+            "name": "OpenAPI & Payload Breaking-Change Diff Inspector Pro",
+            "price": "$19 Personal / $49 Team",
+            "url": "https://havsoul.gumroad.com/l/openapi-payload-diff-inspector-pro",
+        },
+        {
+            "kit_number": "#15",
+            "name": "AI Engineering FinOps & Provider SLA Control Pack",
+            "price": "$39 Solo / $79 Team",
+            "url": "https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack",
+        },
+        {
+            "kit_number": "Bundle",
+            "name": "DevPulse All-Access Bundle",
+            "price": "$99 Solo / $149 Agency Unlimited",
+            "url": "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
+        },
+    ],
+}

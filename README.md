@@ -1,0 +1,148 @@
+# DevPulse AI-Ready PR Gate (`allengoldon/devpulse-ai-ready-pr-gate@v1`)
+
+**Zero-dependency Python 3.9+ reusable GitHub Composite Action** that runs **three deterministic offline CI checks** on every pull request — zero network calls, zero third-party packages, zero telemetry, and configurable exit-code gating.
+
+---
+
+## What It Checks in Your PRs
+
+1. **OpenAPI 3.x & Swagger 2.0 Breaking-Change Detector**
+   - Resolves local `$ref` pointers and `allOf` compositions to catch real breaking API changes:
+     - Removed endpoints or HTTP methods
+     - Newly added required parameters or request body fields (including existing optional fields/bodies upgraded to `required: true`)
+     - Narrowed `enum` value lists on parameters, request bodies, or 2xx responses (or newly constrained free-form fields)
+     - Parameter or request field type changes, plus removed 2xx success responses/fields
+2. **CSP & HTTP Security Headers Grader (`A+` to `F`)**
+   - Parses Cloudflare Pages / Netlify `_headers`, Vercel `vercel.json`, and raw `headers.txt`.
+   - Scores `Content-Security-Policy` (`default-src`, `script-src`, `'unsafe-inline'`/`'unsafe-eval'`/wildcard penalties, `object-src`, `base-uri`, `frame-ancestors`), `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `COOP`/`CORP`, and information-leak headers.
+3. **AI Readiness (`llms.txt` & `robots.txt`) + Hardcoded Secret & SSRF Risk Scan**
+   - **AI Readiness (`0–100` score):** Validates `llms.txt` (`# H1`, `> summary`, `## sections`, Markdown links, optional `llms-full.txt`) and audits `robots.txt` for 14 AI search & training crawlers (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `GPTBot`, `ClaudeBot`, `Google-Extended`, etc.) plus `Sitemap` directives.
+   - **Secret & SSRF Scan:** Offline regex scan for embedded private keys, AWS/GitHub/OpenAI/Google/Stripe/Apify/Slack tokens, cloud IMDS metadata URLs, private-IP fetch literals, TLS verification bypasses (`verify=False`), and unvalidated outbound HTTP calls (supports `# devpulse-ignore` suppression).
+
+Emits a formatted **GitHub Step Summary (`$GITHUB_STEP_SUMMARY`)**, a structured **JSON report**, **GitHub Action outputs**, and a **configurable exit-code gate**.
+
+---
+
+## Quick Start (GitHub Actions)
+
+Drop into `.github/workflows/pr-gate.yml`:
+
+```yaml
+name: AI-Ready PR Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  pr-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run DevPulse AI-Ready PR Gate
+        uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+        with:
+          target-dir: "."
+          openapi-baseline: "docs/openapi_v1.json"
+          openapi-current: "docs/openapi_v2.json"
+          headers-file: "_headers"
+          min-headers-grade: "B"
+          fail-on: "breaking,headers,secrets"
+          exit-code: "1"
+```
+
+### Advisory Mode (Comment / Summary Only, Always Exit 0)
+
+```yaml
+      - name: Run DevPulse AI-Ready PR Gate (Advisory)
+        uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+        with:
+          fail-on: "none"
+```
+
+---
+
+## Action Inputs & Outputs
+
+### Inputs
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `target-dir` | `.` | Repository or artifact directory to inspect |
+| `openapi-baseline` | `""` | Path to baseline OpenAPI 3.x / Swagger 2.0 JSON spec |
+| `openapi-current` | `""` | Path to current OpenAPI 3.x / Swagger 2.0 JSON spec |
+| `headers-file` | `""` | Explicit path to `_headers`, `vercel.json`, or `headers.txt` (auto-discovered if omitted) |
+| `min-headers-grade` | `B` | Minimum passing grade (`A+`, `A`, `B`, `C`, `D`, `F`) |
+| `require-headers` | `false` | Fail if no headers config file is found (`true`/`false`) |
+| `llms-txt` | `""` | Explicit path to `llms.txt` (auto-discovered if omitted) |
+| `robots-txt` | `""` | Explicit path to `robots.txt` (auto-discovered if omitted) |
+| `require-ai-readiness` | `false` | Fail if `llms.txt` is missing or AI search bots are blocked (`true`/`false`) |
+| `scan-secrets` | `true` | Enable offline hardcoded secret & SSRF risk scan (`true`/`false`) |
+| `fail-on` | `breaking,headers,secrets` | `none`, `default`, `strict`, or comma-separated `breaking,headers,secrets,ssrf,ai_readiness` |
+| `exit-code` | `1` | Non-zero exit code returned when the gate blocks a PR |
+| `output-json` | `devpulse-pr-gate-report.json` | Output path for structured JSON report |
+| `output-markdown` | `devpulse-pr-gate-summary.md` | Output path for Markdown summary |
+| `write-step-summary` | `true` | Append Markdown summary to `$GITHUB_STEP_SUMMARY` |
+
+### Outputs
+
+- `gate-passed` (`true` / `false`)
+- `overall-status` (`PASS` / `WARN` / `FAIL`)
+- `breaking-changes-count`
+- `headers-grade` (`A+`–`F` or `N/A`)
+- `ai-readiness-score` (`0`–`100`)
+- `security-findings-count`
+- `report-json`
+- `report-markdown`
+
+---
+
+## Local CLI Usage (Python 3.9+ Standard Library Only)
+
+```bash
+python3 -B src/gate_cli.py \
+  --target-dir . \
+  --openapi-baseline examples/openapi_v1.json \
+  --openapi-current examples/openapi_v2.json \
+  --headers-file examples/_headers \
+  --llms-txt llms.txt \
+  --robots-txt examples/robots.txt \
+  --min-headers-grade A+ \
+  --fail-on strict \
+  --out-json /tmp/gate-report.json \
+  --out-md /tmp/gate-summary.md
+```
+
+Run offline unit tests:
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+---
+
+## DevPulse Ecosystem: Live Cloud Monitors, Free Studios & Pro Kits
+
+Need continuous post-merge production monitoring, browser-local debugging, or printable client/SOC 2 deliverables?
+
+### Live 24/7 Apify Actors & Hosted MCP (`devpulse_labs`)
+
+- [**API Changelog & Breaking Monitor**](https://apify.com/devpulse_labs/api-changelog-breaking-monitor) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/api-changelog-breaking-monitor)) — Stateful monitoring for OpenAPI specs, GitHub Releases, RSS/Atom & HTML changelogs.
+- [**AI Site Readiness (`llms.txt`), Technical SEO & TLS Auditor**](https://apify.com/devpulse_labs/ai-site-seo-llms-audit-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/ai-site-seo-llms-audit-mcp)) — Live production crawl for `/llms.txt`, `/robots.txt` AI bots, XML sitemaps, JSON-LD & TLS.
+- [**Domain TLS/SSL, DoH DNS & Security Headers Radar**](https://apify.com/devpulse_labs/domain-tls-dns-security-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/domain-tls-dns-security-mcp)) — Live HTTPS security headers `A+`–`F` grading, TLS cert chains & `SPF`/`DMARC`/`CAA` DoH audits.
+
+### 100% Client-Side Free Web Studios (`connect-src 'none'`)
+
+- [**DevPulse OpenAPI Diff Studio**](https://allengoldon.github.io/openapi-diff-studio/) — Zero-upload OpenAPI 3.x / Swagger 2.0 & webhook payload diffing.
+- [**DevPulse CSP & Security Headers Studio**](https://allengoldon.github.io/csp-security-headers-studio/) — Interactive CSP builder, `A+`–`F` grader & Nginx/Cloudflare/Vercel remediation.
+- [**DevPulse GEO Tools (`llms.txt` & AI `robots.txt`)**](https://allengoldon.github.io/llms-txt-geo-tools/) — Zero-upload `llms.txt` generator, 14-bot AI `robots.txt` builder & Schema.org validator.
+- [**DevPulse Tools Hub**](https://allengoldon.github.io/devpulse-tools/) — Full privacy-first browser utility suite.
+
+### Gumroad Pro Kits & Flagship Bundle (One-Time Buyout, `$0/mo` SaaS)
+
+- **#5 [AI Search GEO/SEO Agency Delivery Kit](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)** (`$29` Solo / `$59` Agency) — White-label HTML/PDF client deliverables, `llms.txt` & 14-bot `robots.txt` patchers, batch CSV benchmark.
+- **#6 [DevSecOps & Vendor KYB Evidence Pack](https://havsoul.gumroad.com/l/devsecops-evidence-pack)** (`$29` Solo / `$59` Team) — Supply-chain + Dockerfile + domain/TLS/SPF/DMARC dossiers & 40-Q SOC 2 answer bank.
+- **#11 [OpenAPI & Payload Breaking-Change Diff Inspector Pro](https://havsoul.gumroad.com/l/openapi-payload-diff-inspector-pro)** (`$19` Personal / `$49` Team) — Offline Chrome MV3 extension + white-label breaking-change client briefings.
+- **#15 [AI Engineering FinOps & Provider SLA Control Pack](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)** (`$39` Solo / `$79` Team) — LLM token-cost governance, prompt-caching ROI, Statuspage v2 SLA scoring & CI budget gate.
+- **Flagship Bundle: [DevPulse All-Access Bundle](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)** (`$99` Solo / `$149` Agency Unlimited) — Complete B2B engineering suite + Unified Runner + All-10 Live Apify MCP Enterprise Bridge.

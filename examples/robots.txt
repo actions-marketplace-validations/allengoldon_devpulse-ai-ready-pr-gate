@@ -1,0 +1,18 @@
+# DevPulse AI-Ready PR Gate — AI Search & Crawler Policy
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://allengoldon.github.io/devpulse-tools/sitemap.xml

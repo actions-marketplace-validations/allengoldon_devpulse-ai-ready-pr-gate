@@ -1,0 +1,18 @@
+# DevPulse AI-Ready PR Gate
+
+> Zero-dependency Python 3.9+ reusable GitHub Composite Action (`allengoldon/devpulse-ai-ready-pr-gate@v1`) running offline OpenAPI 3.x breaking-change detection, CSP & HTTP security header A+-F grading, AI Readiness (`llms.txt` & `robots.txt`) auditing, and hardcoded secret/SSRF scanning on every pull request.
+
+## Action & Documentation
+
+- [Action Manifest (`action.yml`)](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/action.yml)
+- [Gate CLI (`src/gate_cli.py`)](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/src/gate_cli.py)
+- [README & Workflow Examples](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/README.md)
+
+## Free Web Studios & Live Apify MCP Actors
+
+- [DevPulse OpenAPI Diff Studio](https://allengoldon.github.io/openapi-diff-studio/)
+- [DevPulse CSP & Security Headers Studio](https://allengoldon.github.io/csp-security-headers-studio/)
+- [DevPulse GEO Tools (`llms.txt` & AI `robots.txt`)](https://allengoldon.github.io/llms-txt-geo-tools/)
+- [API Changelog & Breaking Monitor (Apify)](https://apify.com/devpulse_labs/api-changelog-breaking-monitor)
+- [AI Site Readiness & `llms.txt` Auditor (Apify)](https://apify.com/devpulse_labs/ai-site-seo-llms-audit-mcp)
+- [Domain TLS, DNS & Security Headers Radar (Apify)](https://apify.com/devpulse_labs/domain-tls-dns-security-mcp)

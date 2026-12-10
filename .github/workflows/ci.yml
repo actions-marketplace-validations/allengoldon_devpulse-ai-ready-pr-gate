@@ -1,0 +1,32 @@
+name: CI Self-Audit & Unit Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test-and-dogfood:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run offline unit tests
+        run: python3 -B -m unittest discover -s tests -v
+
+      - name: Dogfood DevPulse AI-Ready PR Gate
+        uses: ./
+        with:
+          target-dir: "."
+          openapi-baseline: "examples/openapi_v1.json"
+          openapi-current: "examples/openapi_v2.json"
+          headers-file: "examples/_headers"
+          llms-txt: "llms.txt"
+          robots-txt: "examples/robots.txt"
+          min-headers-grade: "A+"
+          require-headers: "true"
+          require-ai-readiness: "true"
+          fail-on: "strict"
+          exit-code: "1"

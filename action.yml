@@ -1,0 +1,136 @@
+name: "DevPulse AI-Ready PR Gate"
+description: "Zero-dependency CI PR gate: OpenAPI 3.x breaking-change diff, CSP/Security Headers A+-F grader, AI Readiness (llms.txt/robots.txt) & secret/SSRF scan."
+author: "DevPulse Labs"
+branding:
+  icon: "shield"
+  color: "teal"
+
+inputs:
+  target-dir:
+    description: "Repository or artifact directory to inspect"
+    required: false
+    default: "."
+  openapi-baseline:
+    description: "Path to baseline OpenAPI 3.x / Swagger 2.0 JSON spec"
+    required: false
+    default: ""
+  openapi-current:
+    description: "Path to current OpenAPI 3.x / Swagger 2.0 JSON spec"
+    required: false
+    default: ""
+  headers-file:
+    description: "Explicit path to _headers, vercel.json, or headers.txt"
+    required: false
+    default: ""
+  min-headers-grade:
+    description: "Minimum passing security headers grade (A+, A, B, C, D, F)"
+    required: false
+    default: "B"
+  require-headers:
+    description: "Fail if no security headers config file is found (true/false)"
+    required: false
+    default: "false"
+  llms-txt:
+    description: "Explicit path to llms.txt"
+    required: false
+    default: ""
+  robots-txt:
+    description: "Explicit path to robots.txt"
+    required: false
+    default: ""
+  require-ai-readiness:
+    description: "Fail if llms.txt is missing or AI search bots are blocked (true/false)"
+    required: false
+    default: "false"
+  scan-secrets:
+    description: "Enable offline hardcoded secret & SSRF scan (true/false)"
+    required: false
+    default: "true"
+  fail-on:
+    description: "Failure triggers: none, default, strict, or comma-separated breaking,headers,secrets,ssrf,ai_readiness"
+    required: false
+    default: "breaking,headers,secrets"
+  exit-code:
+    description: "Configurable non-zero exit code when the gate blocks a PR"
+    required: false
+    default: "1"
+  output-json:
+    description: "Path to save structured JSON report"
+    required: false
+    default: "devpulse-pr-gate-report.json"
+  output-markdown:
+    description: "Path to save Markdown summary report"
+    required: false
+    default: "devpulse-pr-gate-summary.md"
+  write-step-summary:
+    description: "Append Markdown summary to GITHUB_STEP_SUMMARY when running in GitHub Actions"
+    required: false
+    default: "true"
+
+outputs:
+  gate-passed:
+    description: "true if PR gate passed, false if blocked"
+    value: ${{ steps.run-gate.outputs.gate-passed }}
+  overall-status:
+    description: "PASS, WARN, or FAIL"
+    value: ${{ steps.run-gate.outputs.overall-status }}
+  breaking-changes-count:
+    description: "Number of OpenAPI breaking changes detected"
+    value: ${{ steps.run-gate.outputs.breaking-changes-count }}
+  headers-grade:
+    description: "Overall CSP & Security Headers grade (A+ to F, or N/A)"
+    value: ${{ steps.run-gate.outputs.headers-grade }}
+  ai-readiness-score:
+    description: "AI Readiness score (0-100)"
+    value: ${{ steps.run-gate.outputs.ai-readiness-score }}
+  security-findings-count:
+    description: "Number of secret and SSRF findings"
+    value: ${{ steps.run-gate.outputs.security-findings-count }}
+  report-json:
+    description: "Path to generated JSON report"
+    value: ${{ steps.run-gate.outputs.report-json }}
+  report-markdown:
+    description: "Path to generated Markdown summary"
+    value: ${{ steps.run-gate.outputs.report-markdown }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run DevPulse AI-Ready PR Gate
+      id: run-gate
+      shell: bash
+      run: |
+        set -euo pipefail
+        PYTHON_BIN="${PYTHON_BIN:-python3}"
+        if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+          echo "Error: python3 (>=3.9) is required to run devpulse-ai-ready-pr-gate." >&2
+          exit 2
+        fi
+        ARGS=(
+          --target-dir "${{ inputs.target-dir }}"
+          --min-headers-grade "${{ inputs.min-headers-grade }}"
+          --require-headers "${{ inputs.require-headers }}"
+          --require-ai-readiness "${{ inputs.require-ai-readiness }}"
+          --scan-secrets "${{ inputs.scan-secrets }}"
+          --fail-on "${{ inputs.fail-on }}"
+          --exit-code "${{ inputs.exit-code }}"
+          --out-json "${{ inputs.output-json }}"
+          --out-md "${{ inputs.output-markdown }}"
+          --write-step-summary "${{ inputs.write-step-summary }}"
+        )
+        if [[ -n "${{ inputs.openapi-baseline }}" ]]; then
+          ARGS+=(--openapi-baseline "${{ inputs.openapi-baseline }}")
+        fi
+        if [[ -n "${{ inputs.openapi-current }}" ]]; then
+          ARGS+=(--openapi-current "${{ inputs.openapi-current }}")
+        fi
+        if [[ -n "${{ inputs.headers-file }}" ]]; then
+          ARGS+=(--headers-file "${{ inputs.headers-file }}")
+        fi
+        if [[ -n "${{ inputs.llms-txt }}" ]]; then
+          ARGS+=(--llms-txt "${{ inputs.llms-txt }}")
+        fi
+        if [[ -n "${{ inputs.robots-txt }}" ]]; then
+          ARGS+=(--robots-txt "${{ inputs.robots-txt }}")
+        fi
+        "$PYTHON_BIN" -B "${{ github.action_path }}/src/gate_cli.py" "${ARGS[@]}"
