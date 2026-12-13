@@ -7,6 +7,7 @@
 - [Action Manifest (`action.yml`)](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/action.yml)
 - [Gate CLI (`src/gate_cli.py`)](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/src/gate_cli.py)
 - [README & Workflow Examples](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/README.md)
+- [GitHub Marketplace Publish Checklist](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/GITHUB_MARKETPLACE_PUBLISH_CHECKLIST.md)
 
 ## Free Web Studios & Live Apify MCP Actors
 
@@ -16,3 +17,10 @@
 - [API Changelog & Breaking Monitor (Apify)](https://apify.com/devpulse_labs/api-changelog-breaking-monitor)
 - [AI Site Readiness & `llms.txt` Auditor (Apify)](https://apify.com/devpulse_labs/ai-site-seo-llms-audit-mcp)
 - [Domain TLS, DNS & Security Headers Radar (Apify)](https://apify.com/devpulse_labs/domain-tls-dns-security-mcp)
+
+## Commercial Compliance & IDE Pro Toolkits (Gumroad)
+
+- [DevSecOps & Vendor KYB Evidence Pack ($29/$59)](https://havsoul.gumroad.com/l/devsecops-evidence-pack)
+- [DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro ($29/$59)](https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro)
+- [AI Search GEO/SEO Agency Delivery Kit ($29/$59)](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)
+- [DevPulse All-Access Bundle ($99/$149)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)

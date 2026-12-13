@@ -263,7 +263,7 @@ class TestCliAndAttribution(unittest.TestCase):
             self.assertIn("gate-passed=true", gh_out_text)
             self.assertIn("headers-grade=A+", gh_out_text)
 
-            # Verify attribution links (3 Apify Actors, Free Web Studios, Gumroad #5/#6/#11/#15)
+            # Verify attribution links (3 Apify Actors, Free Web Studios, Gumroad #5/#6/#11/#15 + Bundle)
             for required_link in (
                 "https://apify.com/devpulse_labs/api-changelog-breaking-monitor",
                 "https://apify.com/devpulse_labs/ai-site-seo-llms-audit-mcp",
@@ -273,8 +273,9 @@ class TestCliAndAttribution(unittest.TestCase):
                 "https://allengoldon.github.io/llms-txt-geo-tools/",
                 "https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit",
                 "https://havsoul.gumroad.com/l/devsecops-evidence-pack",
-                "https://havsoul.gumroad.com/l/openapi-payload-diff-inspector-pro",
+                "https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro",
                 "https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack",
+                "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
             ):
                 self.assertIn(required_link, md_text)
 
@@ -323,12 +324,42 @@ class TestCliAndAttribution(unittest.TestCase):
             )
             self.assertEqual(rc_advisory, 0)
 
-    def test_action_yml_manifest_validity(self) -> None:
+    def test_action_yml_manifest_validity_and_marketplace_readiness(self) -> None:
+        import re
+
         action_text = (REPO_ROOT / "action.yml").read_text(encoding="utf-8")
         self.assertIn('using: "composite"', action_text)
         self.assertIn("src/gate_cli.py", action_text)
         self.assertIn("gate-passed:", action_text)
         self.assertIn("headers-grade:", action_text)
+
+        desc_match = re.search(r'^description:\s*"([^"]+)"', action_text, re.MULTILINE)
+        self.assertIsNotNone(desc_match)
+        self.assertLessEqual(len(desc_match.group(1)), 125)
+
+        color_match = re.search(r'^\s+color:\s*"([^"]+)"', action_text, re.MULTILINE)
+        self.assertIsNotNone(color_match)
+        self.assertIn(
+            color_match.group(1),
+            {"white", "black", "yellow", "blue", "green", "orange", "red", "purple", "gray-dark"},
+        )
+        self.assertIn('icon: "shield"', action_text)
+        self.assertTrue((REPO_ROOT / "GITHUB_MARKETPLACE_PUBLISH_CHECKLIST.md").is_file())
+
+    def test_zero_dead_links_in_pr_gate_repo(self) -> None:
+        forbidden = (
+            "openapi-payload-" + "diff-inspector-pro",
+            "competitor-changelog-" + "monitor-kit",
+            "gov-grants-" + "toolkit",
+            "fda-medtech-" + "regulatory-kit",
+            "creem" + ".io",
+        )
+        for p in sorted(REPO_ROOT.rglob("*")):
+            if not p.is_file() or any(part in {".git", "__pycache__"} for part in p.parts):
+                continue
+            txt = p.read_text(encoding="utf-8", errors="ignore").lower()
+            for token in forbidden:
+                self.assertNotIn(token, txt, msg=f"{p.relative_to(REPO_ROOT)} contains dead link {token}")
 
     def test_subprocess_cli_execution(self) -> None:
         proc = subprocess.run(

@@ -72,9 +72,9 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
         },
         {
             "kit_number": "#11",
-            "name": "OpenAPI & Payload Breaking-Change Diff Inspector Pro",
-            "price": "$19 Personal / $49 Team",
-            "url": "https://havsoul.gumroad.com/l/openapi-payload-diff-inspector-pro",
+            "name": "DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro",
+            "price": "$29 Solo / $59 Team",
+            "url": "https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro",
         },
         {
             "kit_number": "#15",

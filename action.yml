@@ -1,9 +1,9 @@
 name: "DevPulse AI-Ready PR Gate"
-description: "Zero-dependency CI PR gate: OpenAPI 3.x breaking-change diff, CSP/Security Headers A+-F grader, AI Readiness (llms.txt/robots.txt) & secret/SSRF scan."
+description: "Zero-dep PR gate: OpenAPI 3.x breaking diff, CSP/headers A+-F grader, llms.txt AI readiness & secret/SSRF scan."
 author: "DevPulse Labs"
 branding:
   icon: "shield"
-  color: "teal"
+  color: "blue"
 
 inputs:
   target-dir:
