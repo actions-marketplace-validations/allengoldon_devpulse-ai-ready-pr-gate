@@ -2,6 +2,9 @@
 
 **Zero-dependency Python 3.9+ reusable GitHub Composite Action** that runs **three deterministic offline CI checks** on every pull request — zero network calls, zero third-party packages, zero telemetry, and configurable exit-code gating.
 
+> **Need Client-Ready White-Label HTML/PDF Compliance & GEO Deliverables?**  
+> Preview real printable outputs (`Cmd/Ctrl+P` → PDF) before upgrading: [**DevSecOps & SOC 2 Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) ([`$29/$59`](https://havsoul.gumroad.com/l/devsecops-evidence-pack)) · [**AI Search GEO Agency Report**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) ([`$29/$59`](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)) · [**AI FinOps CFO Dossier**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) ([`$39/$79`](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)) · [**All-Access Bundle (`$99/$149`)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+
 ---
 
 ## What It Checks in Your PRs
@@ -141,8 +144,8 @@ Need continuous post-merge production monitoring, browser-local debugging, or pr
 
 ### Gumroad Pro Kits & Flagship Bundle (One-Time Buyout, `$0/mo` SaaS)
 
-- **#5 [AI Search GEO/SEO Agency Delivery Kit](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)** (`$29` Solo / `$59` Agency) — White-label HTML/PDF client deliverables, `llms.txt` & 14-bot `robots.txt` patchers, batch CSV benchmark.
-- **#6 [DevSecOps & Vendor KYB Evidence Pack](https://havsoul.gumroad.com/l/devsecops-evidence-pack)** (`$29` Solo / `$59` Team) — Supply-chain + Container/Docker SBOM + CISA KEV SLA matrix + domain/TLS/SPF/DMARC dossiers & 40-Q SOC 2 answer bank.
-- **#11 [DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro](https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro)** (`$29` Solo / `$59` Team) — VS Code / Cursor / Windsurf VSIX + 22-MCP config generator, OpenAPI breaking-change diagnostics & SARIF export.
-- **#15 [AI Engineering FinOps & Provider SLA Control Pack](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)** (`$39` Solo / `$79` Team) — LLM token-cost governance, prompt-caching ROI, Statuspage v2 SLA scoring & CI budget gate.
-- **Flagship Bundle: [DevPulse All-Access Bundle](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)** (`$99` Solo / `$149` Agency Unlimited) — Complete B2B engineering suite + Unified Runner + All-10 Live Apify MCP Enterprise Bridge.
+- **#5 [AI Search GEO/SEO Agency Delivery Kit](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)** (`$29` Solo / `$59` Agency) · [**Live White-Label Report Preview**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) — White-label HTML/PDF client deliverables, `llms.txt` & 14-bot `robots.txt` patchers, batch CSV benchmark.
+- **#6 [DevSecOps & Vendor KYB Evidence Pack (v1.1)](https://havsoul.gumroad.com/l/devsecops-evidence-pack)** (`$29` Solo / `$59` Team) · [**Live White-Label Dossier Preview**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) — Supply-chain + Container/Docker SBOM + CISA KEV SLA matrix + domain/TLS/SPF/DMARC dossiers & 40-Q SOC 2 answer bank.
+- **#11 [DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro](https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro)** (`$29` Solo / `$59` Team) — VS Code / Cursor / Windsurf VSIX + 24-MCP config generator, OpenAPI breaking-change diagnostics & SARIF export.
+- **#15 [AI Engineering FinOps & Provider SLA Control Pack](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)** (`$39` Solo / `$79` Team) · [**Live CFO Dossier Preview**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) — LLM token-cost governance, prompt-caching ROI, Statuspage v2 SLA scoring & CI budget gate.
+- **Flagship Bundle: [DevPulse All-Access Bundle](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)** (`$99` Solo / `$149` Agency Unlimited) — Complete B2B engineering suite + Unified Runner + All-23 Live Apify MCP Enterprise Bridge.
