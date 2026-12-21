@@ -34,6 +34,22 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
             "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/domain-tls-dns-security-mcp",
             "github_url": "https://github.com/allengoldon/domain-tls-dns-security-mcp",
         },
+        {
+            "slug": "cisa-kev-nvd-radar-mcp",
+            "name": "CISA KEV & NIST NVD CVE Security Intelligence Radar MCP",
+            "purpose": "Live CISA KEV + NVD CVE 2.0 prioritization with ransomware & BOD remediation SLAs",
+            "apify_url": "https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp",
+            "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp",
+            "github_url": "https://github.com/allengoldon/cisa-kev-nvd-radar-mcp",
+        },
+        {
+            "slug": "container-image-osv-dockerhub-radar-mcp",
+            "name": "Docker Hub v2 + Google OSV & CISA KEV Container Image Radar MCP",
+            "purpose": "Live Docker Hub multi-arch digest drift & CycloneDX/Dockerfile OSV+KEV CVE audit",
+            "apify_url": "https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp",
+            "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp",
+            "github_url": "https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp",
+        },
     ],
     "free_web_studios": [
         {
@@ -63,12 +79,14 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
             "name": "AI Search GEO/SEO Agency Delivery Kit",
             "price": "$29 Solo / $59 Agency",
             "url": "https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit",
+            "preview_url": "https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html",
         },
         {
             "kit_number": "#6",
-            "name": "DevSecOps & Vendor KYB Evidence Pack",
+            "name": "DevSecOps & Vendor KYB Evidence Pack (v1.1)",
             "price": "$29 Solo / $59 Team",
             "url": "https://havsoul.gumroad.com/l/devsecops-evidence-pack",
+            "preview_url": "https://allengoldon.github.io/previews/devsecops-compliance-dossier.html",
         },
         {
             "kit_number": "#11",
@@ -81,6 +99,7 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
             "name": "AI Engineering FinOps & Provider SLA Control Pack",
             "price": "$39 Solo / $79 Team",
             "url": "https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack",
+            "preview_url": "https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html",
         },
         {
             "kit_number": "Bundle",
