@@ -1,5 +1,5 @@
 name: "DevPulse AI-Ready PR Gate"
-description: "Zero-dep PR gate: OpenAPI 3.x breaking diff, CSP/headers A+-F grader, llms.txt AI readiness & secret/SSRF scan."
+description: "Zero-dep PR gate w/ SARIF 2.1.0: OpenAPI diff, CSP headers A+-F, llms.txt, secrets/SSRF & Dockerfile audit."
 author: "DevPulse Labs"
 branding:
   icon: "shield"
@@ -46,8 +46,12 @@ inputs:
     description: "Enable offline hardcoded secret & SSRF scan (true/false)"
     required: false
     default: "true"
+  scan-dockerfile:
+    description: "Enable offline Dockerfile & container supply-chain hygiene scan (true/false)"
+    required: false
+    default: "true"
   fail-on:
-    description: "Failure triggers: none, default, strict, or comma-separated breaking,headers,secrets,ssrf,ai_readiness"
+    description: "Failure triggers: none, default, strict, or comma-separated breaking,headers,secrets,ssrf,ai_readiness,dockerfile"
     required: false
     default: "breaking,headers,secrets"
   exit-code:
@@ -62,6 +66,10 @@ inputs:
     description: "Path to save Markdown summary report"
     required: false
     default: "devpulse-pr-gate-summary.md"
+  output-sarif:
+    description: "Optional path to save OASIS SARIF 2.1.0 report for GitHub Code Scanning upload"
+    required: false
+    default: "devpulse-pr-gate.sarif"
   write-step-summary:
     description: "Append Markdown summary to GITHUB_STEP_SUMMARY when running in GitHub Actions"
     required: false
@@ -86,12 +94,18 @@ outputs:
   security-findings-count:
     description: "Number of secret and SSRF findings"
     value: ${{ steps.run-gate.outputs.security-findings-count }}
+  dockerfile-findings-count:
+    description: "Number of Dockerfile supply-chain hygiene findings"
+    value: ${{ steps.run-gate.outputs.dockerfile-findings-count }}
   report-json:
     description: "Path to generated JSON report"
     value: ${{ steps.run-gate.outputs.report-json }}
   report-markdown:
     description: "Path to generated Markdown summary"
     value: ${{ steps.run-gate.outputs.report-markdown }}
+  report-sarif:
+    description: "Path to generated SARIF 2.1.0 report"
+    value: ${{ steps.run-gate.outputs.report-sarif }}
 
 runs:
   using: "composite"
@@ -112,10 +126,12 @@ runs:
           --require-headers "${{ inputs.require-headers }}"
           --require-ai-readiness "${{ inputs.require-ai-readiness }}"
           --scan-secrets "${{ inputs.scan-secrets }}"
+          --scan-dockerfile "${{ inputs.scan-dockerfile }}"
           --fail-on "${{ inputs.fail-on }}"
           --exit-code "${{ inputs.exit-code }}"
           --out-json "${{ inputs.output-json }}"
           --out-md "${{ inputs.output-markdown }}"
+          --out-sarif "${{ inputs.output-sarif }}"
           --write-step-summary "${{ inputs.write-step-summary }}"
         )
         if [[ -n "${{ inputs.openapi-baseline }}" ]]; then

@@ -1,6 +1,6 @@
 # DevPulse AI-Ready PR Gate (`allengoldon/devpulse-ai-ready-pr-gate@v1`)
 
-**Zero-dependency Python 3.9+ reusable GitHub Composite Action** that runs **three deterministic offline CI checks** on every pull request — zero network calls, zero third-party packages, zero telemetry, and configurable exit-code gating.
+**Zero-dependency Python 3.9+ reusable GitHub Composite Action** that runs **four deterministic offline CI checks** on every pull request — zero network calls, zero third-party packages, zero telemetry, native **OASIS SARIF 2.1.0** output for GitHub Code Scanning, and configurable exit-code gating.
 
 > **Need Client-Ready White-Label HTML/PDF Compliance & GEO Deliverables?**  
 > Preview real printable outputs (`Cmd/Ctrl+P` → PDF) before upgrading: [**DevSecOps & SOC 2 Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) ([`$29/$59`](https://havsoul.gumroad.com/l/devsecops-evidence-pack)) · [**AI Search GEO Agency Report**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) ([`$29/$59`](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)) · [**AI FinOps CFO Dossier**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) ([`$39/$79`](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)) · [**All-Access Bundle (`$99/$149`)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
@@ -21,8 +21,11 @@
 3. **AI Readiness (`llms.txt` & `robots.txt`) + Hardcoded Secret & SSRF Risk Scan**
    - **AI Readiness (`0–100` score):** Validates `llms.txt` (`# H1`, `> summary`, `## sections`, Markdown links, optional `llms-full.txt`) and audits `robots.txt` for 14 AI search & training crawlers (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `GPTBot`, `ClaudeBot`, `Google-Extended`, etc.) plus `Sitemap` directives.
    - **Secret & SSRF Scan:** Offline regex scan for embedded private keys, AWS/GitHub/OpenAI/Google/Stripe/Apify/Slack tokens, cloud IMDS metadata URLs, private-IP fetch literals, TLS verification bypasses (`verify=False`), and unvalidated outbound HTTP calls (supports `# devpulse-ignore` suppression).
+4. **NEW in `v0.2.0` — Dockerfile & Container Supply-Chain Hygiene + Native SARIF 2.1.0 Export**
+   - Audits `Dockerfile` / `*.Dockerfile` offline for unpinned / `:latest` base images (`DOCKER-UNPINNED-IMAGE`), containers running as `root` (`DOCKER-ROOT-USER`), `curl | sh` remote script pipes (`DOCKER-PIPE-TO-SHELL`), hardcoded `ENV`/`ARG` secrets (`DOCKER-HARDCODED-SECRET`), remote `ADD` URLs, and `chmod 777`.
+   - Exports a native **OASIS SARIF 2.1.0** file (`output-sarif: devpulse-pr-gate.sarif`) ready for `github/codeql-action/upload-sarif@v3` to populate **GitHub Security → Code Scanning Alerts** and inline PR annotations.
 
-Emits a formatted **GitHub Step Summary (`$GITHUB_STEP_SUMMARY`)**, a structured **JSON report**, **GitHub Action outputs**, and a **configurable exit-code gate**.
+Emits a formatted **GitHub Step Summary (`$GITHUB_STEP_SUMMARY`)**, a structured **JSON report**, an **OASIS SARIF 2.1.0** report, **GitHub Action outputs**, and a **configurable exit-code gate**.
 
 ---
 
@@ -55,6 +58,23 @@ jobs:
           exit-code: "1"
 ```
 
+### Upload Native SARIF 2.1.0 to GitHub Code Scanning
+
+```yaml
+      - name: Run DevPulse AI-Ready PR Gate
+        id: pr_gate
+        uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+        with:
+          fail-on: "breaking,headers,secrets,dockerfile"
+          output-sarif: "devpulse-pr-gate.sarif"
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.pr_gate.outputs.report-sarif }}
+```
+
 ### Advisory Mode (Comment / Summary Only, Always Exit 0)
 
 ```yaml
@@ -82,10 +102,12 @@ jobs:
 | `robots-txt` | `""` | Explicit path to `robots.txt` (auto-discovered if omitted) |
 | `require-ai-readiness` | `false` | Fail if `llms.txt` is missing or AI search bots are blocked (`true`/`false`) |
 | `scan-secrets` | `true` | Enable offline hardcoded secret & SSRF risk scan (`true`/`false`) |
-| `fail-on` | `breaking,headers,secrets` | `none`, `default`, `strict`, or comma-separated `breaking,headers,secrets,ssrf,ai_readiness` |
+| `scan-dockerfile` | `true` | Enable offline Dockerfile & container supply-chain hygiene scan (`true`/`false`) |
+| `fail-on` | `breaking,headers,secrets` | `none`, `default`, `strict`, or comma-separated `breaking,headers,secrets,ssrf,ai_readiness,dockerfile` |
 | `exit-code` | `1` | Non-zero exit code returned when the gate blocks a PR |
 | `output-json` | `devpulse-pr-gate-report.json` | Output path for structured JSON report |
 | `output-markdown` | `devpulse-pr-gate-summary.md` | Output path for Markdown summary |
+| `output-sarif` | `devpulse-pr-gate.sarif` | Output path for OASIS SARIF 2.1.0 Code Scanning report |
 | `write-step-summary` | `true` | Append Markdown summary to `$GITHUB_STEP_SUMMARY` |
 
 ### Outputs
@@ -96,8 +118,10 @@ jobs:
 - `headers-grade` (`A+`–`F` or `N/A`)
 - `ai-readiness-score` (`0`–`100`)
 - `security-findings-count`
+- `dockerfile-findings-count`
 - `report-json`
 - `report-markdown`
+- `report-sarif`
 
 ---
 
