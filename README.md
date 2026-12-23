@@ -4,6 +4,7 @@
 
 > **Need Client-Ready White-Label HTML/PDF Compliance & GEO Deliverables?**  
 > Preview real printable outputs (`Cmd/Ctrl+P` → PDF) before upgrading: [**DevSecOps & SOC 2 Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) ([`$29/$59`](https://havsoul.gumroad.com/l/devsecops-evidence-pack)) · [**AI Search GEO Agency Report**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) ([`$29/$59`](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)) · [**AI FinOps CFO Dossier**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) ([`$39/$79`](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)) · [**All-Access Bundle (`$99/$149`)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> **Implementation Playbook:** [**Zero-Dependency GitHub Actions SARIF 2.1.0, OpenAPI & Dockerfile PR Gate Guide**](https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html)
 
 ---
 
