@@ -1,0 +1,52 @@
+# Ready-to-use GitHub Actions workflow: Next.js / Vercel / Cloudflare Pages CSP & AI-Search (llms.txt) PR Gate
+# Copy to .github/workflows/nextjs-csp-llms-gate.yml in your repository.
+name: Next.js CSP Headers & llms.txt PR Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "vercel.json"
+      - "public/_headers"
+      - "public/llms.txt"
+      - "public/robots.txt"
+      - "src/**"
+      - "app/**"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  web-security-geo-gate:
+    name: Security Headers (A+-F) & AI Readiness Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+
+      - name: Run DevPulse AI-Ready PR Gate (CSP + llms.txt + robots.txt + Secrets)
+        id: pr_gate
+        uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+        with:
+          target-dir: "."
+          # Point to vercel.json or public/_headers (auto-discovered if omitted)
+          headers-file: "vercel.json"
+          min-headers-grade: "A"
+          require-headers: "true"
+          llms-txt: "public/llms.txt"
+          robots-txt: "public/robots.txt"
+          require-ai-readiness: "true"
+          scan-secrets: "true"
+          scan-dockerfile: "false"
+          fail-on: "headers,ai_readiness,secrets"
+          exit-code: "1"
+          output-sarif: "devpulse-pr-gate.sarif"
+          write-step-summary: "true"
+
+      - name: Upload SARIF 2.1.0 to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.pr_gate.outputs.report-sarif }}
+          category: "devpulse-nextjs-csp-llms-gate"
