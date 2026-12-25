@@ -2,9 +2,9 @@
 
 **Zero-dependency Python 3.9+ reusable GitHub Composite Action** that runs **four deterministic offline CI checks** on every pull request — zero network calls, zero third-party packages, zero telemetry, native **OASIS SARIF 2.1.0** output for GitHub Code Scanning, and configurable exit-code gating.
 
-> **Need Client-Ready White-Label HTML/PDF Compliance & GEO Deliverables?**  
-> Preview real printable outputs (`Cmd/Ctrl+P` → PDF) before upgrading: [**DevSecOps & SOC 2 Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) ([`$29/$59`](https://havsoul.gumroad.com/l/devsecops-evidence-pack)) · [**AI Search GEO Agency Report**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) ([`$29/$59`](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)) · [**AI FinOps CFO Dossier**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) ([`$39/$79`](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)) · [**All-Access Bundle (`$99/$149`)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> **Implementation Playbook:** [**Zero-Dependency GitHub Actions SARIF 2.1.0, OpenAPI & Dockerfile PR Gate Guide**](https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html)
+> **Need Client-Ready White-Label HTML/PDF Compliance, FinOps & GEO Deliverables?**  
+> Preview all **5 live printable outputs** (`Cmd/Ctrl+P` → PDF) before upgrading: [**DevSecOps & SOC 2 Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) ([`$29/$59`](https://havsoul.gumroad.com/l/devsecops-evidence-pack)) · [**AI Search GEO Agency Report**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) ([`$29/$59`](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)) · [**AI FinOps CFO Dossier**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) ([`$39/$79`](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)) · [**EU XRechnung & JP E-Invoice Audit**](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html) ([`$39/$79`](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack)) · [**US SEC/FR Regulatory Dossier**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html) ([`$49/$99`](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack)) · [**All-Access Bundle (`$99/$149`)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)  
+> **Technical Playbooks:** [**GitHub Actions SARIF, OpenAPI & Dockerfile PR Gate Guide**](https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html) · [**CISA KEV, SBOM & SOC 2 Playbook**](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html) · [**llms.txt & AI Crawler GEO Guide**](https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html) · [**LLM FinOps CFO Guide**](https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html) · [**EU XRechnung & JP E-Invoice Guide**](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html)
 
 ---
 
@@ -154,11 +154,14 @@ python3 -B -m unittest discover -s tests -v
 
 Need continuous post-merge production monitoring, browser-local debugging, or printable client/SOC 2 deliverables?
 
-### Live 24/7 Apify Actors & Hosted MCP (`devpulse_labs`)
+### Live 24/7 Apify Actors & Hosted MCP (`devpulse_labs` — 23 Live Cloud MCPs)
 
 - [**API Changelog & Breaking Monitor**](https://apify.com/devpulse_labs/api-changelog-breaking-monitor) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/api-changelog-breaking-monitor)) — Stateful monitoring for OpenAPI specs, GitHub Releases, RSS/Atom & HTML changelogs.
 - [**AI Site Readiness (`llms.txt`), Technical SEO & TLS Auditor**](https://apify.com/devpulse_labs/ai-site-seo-llms-audit-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/ai-site-seo-llms-audit-mcp)) — Live production crawl for `/llms.txt`, `/robots.txt` AI bots, XML sitemaps, JSON-LD & TLS.
 - [**Domain TLS/SSL, DoH DNS & Security Headers Radar**](https://apify.com/devpulse_labs/domain-tls-dns-security-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/domain-tls-dns-security-mcp)) — Live HTTPS security headers `A+`–`F` grading, TLS cert chains & `SPF`/`DMARC`/`CAA` DoH audits.
+- [**CISA KEV & NIST NVD CVE Security Intelligence Radar**](https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp)) — Live CISA KEV + NVD CVE 2.0 prioritization with ransomware & BOD remediation SLAs.
+- [**Docker Hub v2 + Google OSV & CISA KEV Container Radar**](https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp)) — Live multi-arch digest drift & CycloneDX/Dockerfile OSV+KEV vulnerability scoring.
+- 👉 [**Browse All 23 Live Apify Cloud MCPs (`apify.com/devpulse_labs`)**](https://apify.com/devpulse_labs)
 
 ### 100% Client-Side Free Web Studios (`connect-src 'none'`)
 
@@ -167,10 +170,12 @@ Need continuous post-merge production monitoring, browser-local debugging, or pr
 - [**DevPulse GEO Tools (`llms.txt` & AI `robots.txt`)**](https://allengoldon.github.io/llms-txt-geo-tools/) — Zero-upload `llms.txt` generator, 14-bot AI `robots.txt` builder & Schema.org validator.
 - [**DevPulse Tools Hub**](https://allengoldon.github.io/devpulse-tools/) — Full privacy-first browser utility suite.
 
-### Gumroad Pro Kits & Flagship Bundle (One-Time Buyout, `$0/mo` SaaS)
+### Gumroad Pro Kits & Flagship Bundle (5 Live White-Label Previews · One-Time Buyout, `$0/mo` SaaS)
 
 - **#5 [AI Search GEO/SEO Agency Delivery Kit](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)** (`$29` Solo / `$59` Agency) · [**Live White-Label Report Preview**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) — White-label HTML/PDF client deliverables, `llms.txt` & 14-bot `robots.txt` patchers, batch CSV benchmark.
 - **#6 [DevSecOps & Vendor KYB Evidence Pack (v1.1)](https://havsoul.gumroad.com/l/devsecops-evidence-pack)** (`$29` Solo / `$59` Team) · [**Live White-Label Dossier Preview**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) — Supply-chain + Container/Docker SBOM + CISA KEV SLA matrix + domain/TLS/SPF/DMARC dossiers & 40-Q SOC 2 answer bank.
-- **#11 [DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro](https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro)** (`$29` Solo / `$59` Team) — VS Code / Cursor / Windsurf VSIX + 24-MCP config generator, OpenAPI breaking-change diagnostics & SARIF export.
+- **#11 [DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro](https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro)** (`$29` Solo / `$59` Team) — VS Code / Cursor / Windsurf VSIX (`v0.2.0`) + 23 live Apify / 11 `uvx` MCP config generator, OpenAPI breaking-change & Dockerfile diagnostics + SARIF 2.1.0 export.
+- **#14 [US Regulatory Intelligence Kit (SEC EDGAR + Federal Register + OFAC KYB)](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack)** (`$49` Solo / `$99` Team) · [**Live Regulatory Dossier Preview**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html) — DNS-pinned SEC/FR/OFAC compliance dossiers & CI deadline gate.
 - **#15 [AI Engineering FinOps & Provider SLA Control Pack](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)** (`$39` Solo / `$79` Team) · [**Live CFO Dossier Preview**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) — LLM token-cost governance, prompt-caching ROI, Statuspage v2 SLA scoring & CI budget gate.
-- **Flagship Bundle: [DevPulse All-Access Bundle](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)** (`$99` Solo / `$149` Agency Unlimited) — Complete B2B engineering suite + Unified Runner + All-23 Live Apify MCP Enterprise Bridge.
+- **#16 [EU XRechnung EN 16931 & Japan Qualified Invoice Automation Kit](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack)** (`$39` Solo / `$79` Team) · [**Live EN/DE/JA Audit Preview**](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html) — Air-gapped UBL/CII/JP `T+13` batch CLI, EN/DE/JA PDF dossiers & CI gate.
+- **Flagship Bundle: [DevPulse All-Access Bundle](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)** (`$99` Solo / `$149` Agency Unlimited) — 4 full B2B engineering suites + Unified Runner + Enterprise Apify MCP Bridge (part of our 23 live Cloud MCP ecosystem).

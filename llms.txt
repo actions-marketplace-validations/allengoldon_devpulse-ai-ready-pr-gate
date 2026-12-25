@@ -1,6 +1,6 @@
 # DevPulse AI-Ready PR Gate
 
-> Zero-dependency Python 3.9+ reusable GitHub Composite Action (`allengoldon/devpulse-ai-ready-pr-gate@v1`) running offline OpenAPI 3.x breaking-change detection, CSP & HTTP security header A+-F grading, AI Readiness (`llms.txt` & `robots.txt`) auditing, and hardcoded secret/SSRF scanning on every pull request.
+> Zero-dependency Python 3.9+ reusable GitHub Composite Action (`allengoldon/devpulse-ai-ready-pr-gate@v1`) running four deterministic offline CI checks on every pull request — OpenAPI 3.x breaking-change detection, CSP & HTTP security header A+-F grading, AI Readiness (`llms.txt` & `robots.txt`), hardcoded secret/SSRF scanning, and Dockerfile supply-chain hygiene with native OASIS SARIF 2.1.0 Code Scanning output.
 
 ## Action & Documentation
 
@@ -9,18 +9,37 @@
 - [README & Workflow Examples](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/README.md)
 - [GitHub Marketplace Publish Checklist](https://github.com/allengoldon/devpulse-ai-ready-pr-gate/blob/main/GITHUB_MARKETPLACE_PUBLISH_CHECKLIST.md)
 
-## Free Web Studios & Live Apify MCP Actors
+## Free Web Studios & 23 Live Apify Cloud MCPs
 
 - [DevPulse OpenAPI Diff Studio](https://allengoldon.github.io/openapi-diff-studio/)
 - [DevPulse CSP & Security Headers Studio](https://allengoldon.github.io/csp-security-headers-studio/)
 - [DevPulse GEO Tools (`llms.txt` & AI `robots.txt`)](https://allengoldon.github.io/llms-txt-geo-tools/)
+- [All 23 Live Apify Cloud MCPs (`apify.com/devpulse_labs`)](https://apify.com/devpulse_labs)
 - [API Changelog & Breaking Monitor (Apify)](https://apify.com/devpulse_labs/api-changelog-breaking-monitor)
 - [AI Site Readiness & `llms.txt` Auditor (Apify)](https://apify.com/devpulse_labs/ai-site-seo-llms-audit-mcp)
 - [Domain TLS, DNS & Security Headers Radar (Apify)](https://apify.com/devpulse_labs/domain-tls-dns-security-mcp)
+- [CISA KEV & NIST NVD CVE Radar (Apify)](https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp)
+- [Docker Hub v2 + OSV & CISA KEV Container Radar (Apify)](https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp)
+
+## Live White-Label HTML/PDF Report Previews (5 Previews) & Technical Guides
+
+- [DevSecOps & SOC 2 Compliance Dossier Preview](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)
+- [AI GEO Agency Audit Report Preview](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html)
+- [AI FinOps CFO & Provider SLA Dossier Preview](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html)
+- [EU XRechnung & Japan E-Invoice Audit Preview](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html)
+- [US Regulatory SEC & Federal Register Dossier Preview](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)
+- [GitHub Actions SARIF, OpenAPI & Dockerfile PR Gate Guide](https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html)
+- [CISA KEV, SBOM & SOC 2 Compliance Playbook](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html)
+- [llms.txt & AI Crawler GEO Agency Audit Guide](https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html)
+- [LLM API Pricing, FinOps & Prompt-Caching CFO Guide](https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html)
+- [Germany XRechnung EN 16931 & Japan Qualified Invoice Guide](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html)
 
 ## Commercial Compliance & IDE Pro Toolkits (Gumroad)
 
 - [DevSecOps & Vendor KYB Evidence Pack ($29/$59)](https://havsoul.gumroad.com/l/devsecops-evidence-pack)
 - [DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro ($29/$59)](https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro)
 - [AI Search GEO/SEO Agency Delivery Kit ($29/$59)](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)
+- [AI Engineering FinOps & Provider SLA Control Pack ($39/$79)](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)
+- [EU XRechnung EN 16931 & Japan Qualified Invoice Kit ($39/$79)](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack)
+- [US Regulatory Intelligence Kit ($49/$99)](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack)
 - [DevPulse All-Access Bundle ($99/$149)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
