@@ -7,9 +7,9 @@ This checklist verifies all GitHub Marketplace metadata rules and guides one-cli
 - [x] **Public Repository:** `https://github.com/allengoldon/devpulse-ai-ready-pr-gate`
 - [x] **Root Manifest:** `action.yml` located at repository root using `using: "composite"`
 - [x] **Unique Action Name:** `"DevPulse AI-Ready PR Gate"` (<= 64 chars)
-- [x] **Description Length Gate (`<= 125` chars):** `"Zero-dep PR gate: OpenAPI 3.x breaking diff, CSP/headers A+-F grader, llms.txt AI readiness & secret/SSRF scan."` (111 chars — compliant with GitHub Marketplace `< 125` char limit)
+- [x] **Description Length Gate (`<= 125` chars):** `"Zero-dep PR gate w/ SARIF 2.1.0: OpenAPI diff, CSP headers A+-F, llms.txt, secrets/SSRF & Dockerfile audit."` (107 chars — compliant with GitHub Marketplace `< 125` char limit)
 - [x] **Valid Marketplace Branding:** `icon: "shield"` (valid Feather icon) + `color: "blue"` (valid Marketplace enum)
-- [x] **Inputs & Outputs Complete:** 15 documented `inputs` and 8 `outputs` matched 1:1 with `src/gate_cli.py` and `src/reporter.py`
+- [x] **Inputs & Outputs Complete:** 17 documented `inputs` and 10 `outputs` (including `scan-dockerfile`, `output-sarif`, `dockerfile-findings-count`, `report-sarif`) matched 1:1 with `src/gate_cli.py` and `src/reporter.py`
 - [x] **Live Ecosystem Funnel Links:** Verified live links to `https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro`, `https://havsoul.gumroad.com/l/devsecops-evidence-pack`, `https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit`, `https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack`, and `https://havsoul.gumroad.com/l/devpulse-all-access-bundle`
 - [x] **CI Self-Audit Green:** `.github/workflows/ci.yml` runs offline `unittest` + dogfoods `./` with `--fail-on strict`
 

@@ -391,6 +391,69 @@ class TestCliAndAttribution(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         self.assertIn("status=PASS", proc.stdout)
 
+    def test_dockerfile_hygiene_and_sarif_v210_export(self) -> None:
+        from dockerfile_check import run_dockerfile_check
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            bad_df = "\n".join(
+                [
+                    "FROM python:latest",
+                    "ENV DB_PASSWORD=supersecretvalue123",
+                    "ADD https://example.com/install.tar.gz /tmp/install.tar.gz",
+                    "RUN curl -fsSL https://example.com/setup.sh | bash && chmod 777 /tmp",
+                    "CMD [\"python3\", \"app.py\"]",
+                ]
+            )
+            (tmp_dir / "Dockerfile").write_text(bad_df, encoding="utf-8")
+            res = run_dockerfile_check(tmp_dir, enabled=True)
+            self.assertEqual(res["status"], "FAIL")
+            rules = {f["rule_id"] for f in res["findings"]}
+            self.assertIn("DOCKER-UNPINNED-IMAGE", rules)
+            self.assertIn("DOCKER-HARDCODED-SECRET", rules)
+            self.assertIn("DOCKER-ADD-REMOTE-URL", rules)
+            self.assertIn("DOCKER-PIPE-TO-SHELL", rules)
+            self.assertIn("DOCKER-CHMOD-777", rules)
+            self.assertIn("DOCKER-ROOT-USER", rules)
+
+            out_sarif = tmp_dir / "gate.sarif"
+            rc = gate_cli.main(
+                [
+                    "--target-dir",
+                    str(tmp_dir),
+                    "--fail-on",
+                    "dockerfile",
+                    "--out-sarif",
+                    str(out_sarif),
+                ]
+            )
+            self.assertEqual(rc, 1)
+            sarif = json.loads(out_sarif.read_text(encoding="utf-8"))
+            self.assertEqual(sarif["version"], "2.1.0")
+            self.assertEqual(len(sarif["runs"]), 1)
+            driver = sarif["runs"][0]["tool"]["driver"]
+            self.assertEqual(driver["name"], "DevPulse AI-Ready PR Gate")
+            self.assertGreaterEqual(len(driver["rules"]), 6)
+            self.assertGreaterEqual(len(sarif["runs"][0]["results"]), 6)
+
+    def test_hardened_dockerfile_passes(self) -> None:
+        from dockerfile_check import run_dockerfile_check
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            good_df = "\n".join(
+                [
+                    "FROM python:3.12-slim@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                    "RUN useradd -m -u 1001 appuser",
+                    "USER appuser",
+                    "CMD [\"python3\", \"-m\", \"src.main\"]",
+                ]
+            )
+            (tmp_dir / "Dockerfile").write_text(good_df, encoding="utf-8")
+            res = run_dockerfile_check(tmp_dir, enabled=True)
+            self.assertEqual(res["status"], "PASS")
+            self.assertEqual(res["findings_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

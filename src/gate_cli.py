@@ -16,13 +16,14 @@ if str(SRC_DIR) not in sys.path:
 
 from __init__ import __version__
 from ai_readiness_check import run_ai_readiness_check
+from dockerfile_check import run_dockerfile_check
 from ecosystem import ECOSYSTEM_ATTRIBUTION
 from headers_check import run_headers_check
 from openapi_check import run_openapi_check
 from reporter import render_markdown_summary, write_outputs
 from secret_ssrf_check import scan_repository_security
 
-VALID_FAIL_CATEGORIES = {"breaking", "headers", "secrets", "ssrf", "ai_readiness"}
+VALID_FAIL_CATEGORIES = {"breaking", "headers", "secrets", "ssrf", "ai_readiness", "dockerfile"}
 
 
 def _parse_bool(value: str) -> bool:
@@ -50,6 +51,8 @@ def parse_fail_on(raw: str) -> Set[str]:
             tokens.update({"secrets", "ssrf"})
         elif p == "ai":
             tokens.add("ai_readiness")
+        elif p in ("docker", "container"):
+            tokens.add("dockerfile")
         elif p:
             raise ValueError(
                 f"Unknown --fail-on token '{p}'. Allowed: none, default, strict, or comma-separated {sorted(VALID_FAIL_CATEGORIES)}."
@@ -63,6 +66,7 @@ def evaluate_gate(
     headers_res: Dict[str, Any],
     ai_res: Dict[str, Any],
     sec_res: Dict[str, Any],
+    docker_res: Optional[Dict[str, Any]] = None,
 ) -> List[str]:
     """Return list of triggered gate failure reasons."""
     triggers: List[str] = []
@@ -88,6 +92,11 @@ def evaluate_gate(
         ssrf_hits = [f for f in sec_findings if f.get("category") == "ssrf" and f.get("severity") in ("CRITICAL", "HIGH", "MEDIUM")]
         if ssrf_hits:
             triggers.append(f"Detected {len(ssrf_hits)} SSRF/TLS security risk finding(s).")
+
+    if "dockerfile" in fail_on and docker_res:
+        docker_hits = [f for f in (docker_res.get("findings") or []) if f.get("severity") in ("CRITICAL", "HIGH")]
+        if docker_hits:
+            triggers.append(f"Detected {len(docker_hits)} CRITICAL/HIGH Dockerfile supply-chain finding(s).")
 
     return triggers
 
@@ -117,12 +126,13 @@ def run_gate(args: argparse.Namespace) -> int:
         require_ai_readiness=_parse_bool(args.require_ai_readiness),
     )
     sec_res = scan_repository_security(target_dir, enabled=_parse_bool(args.scan_secrets))
+    docker_res = run_dockerfile_check(target_dir, enabled=_parse_bool(args.scan_dockerfile))
 
-    triggers = evaluate_gate(fail_on, openapi_res, headers_res, ai_res, sec_res)
+    triggers = evaluate_gate(fail_on, openapi_res, headers_res, ai_res, sec_res, docker_res)
     passed = len(triggers) == 0
     exit_code = 0 if passed else int(args.exit_code)
 
-    statuses = {openapi_res["status"], headers_res["status"], ai_res["status"], sec_res["status"]}
+    statuses = {openapi_res["status"], headers_res["status"], ai_res["status"], sec_res["status"], docker_res["status"]}
     if not passed or "FAIL" in statuses:
         overall_status = "FAIL" if not passed else "WARN"
     elif "WARN" in statuses:
@@ -148,6 +158,7 @@ def run_gate(args: argparse.Namespace) -> int:
             "headers": headers_res,
             "ai_readiness": ai_res,
             "security": sec_res,
+            "dockerfile": docker_res,
         },
         "ecosystem_links": ECOSYSTEM_ATTRIBUTION,
     }
@@ -156,6 +167,7 @@ def run_gate(args: argparse.Namespace) -> int:
 
     out_json = Path(args.out_json) if args.out_json else None
     out_md = Path(args.out_md) if args.out_md else None
+    out_sarif = Path(args.out_sarif) if args.out_sarif else None
 
     step_summary_env = os.environ.get("GITHUB_STEP_SUMMARY")
     step_summary_path = (
@@ -173,6 +185,7 @@ def run_gate(args: argparse.Namespace) -> int:
         out_md=out_md,
         step_summary_path=step_summary_path,
         github_output_path=github_output_path,
+        out_sarif=out_sarif,
     )
 
     print(
@@ -180,7 +193,8 @@ def run_gate(args: argparse.Namespace) -> int:
         f"openapi={openapi_res['status']}({openapi_res.get('breaking_count', 0)}) "
         f"headers={headers_res['status']}({headers_res.get('grade', 'N/A')}) "
         f"ai_readiness={ai_res['status']}({ai_res.get('score', 0)}/100) "
-        f"security={sec_res['status']}({sec_res.get('findings_count', 0)})"
+        f"security={sec_res['status']}({sec_res.get('findings_count', 0)}) "
+        f"dockerfile={docker_res['status']}({docker_res.get('findings_count', 0)})"
     )
     if triggers:
         for reason in triggers:
@@ -205,14 +219,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--robots-txt", default="", help="Explicit path to robots.txt")
     parser.add_argument("--require-ai-readiness", default="false", help="Fail if llms.txt is missing or AI search bots are blocked (true/false)")
     parser.add_argument("--scan-secrets", default="true", help="Enable hardcoded secret & SSRF risk scan (true/false)")
+    parser.add_argument("--scan-dockerfile", default="true", help="Enable offline Dockerfile & container supply-chain hygiene scan (true/false)")
     parser.add_argument(
         "--fail-on",
         default="breaking,headers,secrets",
-        help="Comma-separated failure triggers (breaking,headers,secrets,ssrf,ai_readiness), or 'default', 'strict', 'none'",
+        help="Comma-separated failure triggers (breaking,headers,secrets,ssrf,ai_readiness,dockerfile), or 'default', 'strict', 'none'",
     )
     parser.add_argument("--exit-code", type=int, default=1, help="Non-zero exit code when gate fails (default: 1)")
     parser.add_argument("--out-json", default="", help="Optional path to write structured JSON report")
     parser.add_argument("--out-md", default="", help="Optional path to write Markdown Step Summary report")
+    parser.add_argument("--out-sarif", default="", help="Optional path to write OASIS SARIF 2.1.0 report for GitHub Code Scanning")
     parser.add_argument("--write-step-summary", default="true", help="Append Markdown summary to GITHUB_STEP_SUMMARY when set")
     return parser
 

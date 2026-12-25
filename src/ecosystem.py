@@ -8,6 +8,8 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
     "publisher": "DevPulse Labs",
     "github_org": "https://github.com/allengoldon",
     "apify_storefront": "https://apify.com/devpulse_labs",
+    "live_apify_mcp_count": 23,
+    "live_preview_count": 5,
     "gumroad_storefront": "https://havsoul.gumroad.com/",
     "apify_actors": [
         {
@@ -33,6 +35,22 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
             "apify_url": "https://apify.com/devpulse_labs/domain-tls-dns-security-mcp",
             "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/domain-tls-dns-security-mcp",
             "github_url": "https://github.com/allengoldon/domain-tls-dns-security-mcp",
+        },
+        {
+            "slug": "cisa-kev-nvd-radar-mcp",
+            "name": "CISA KEV & NIST NVD CVE Security Intelligence Radar MCP",
+            "purpose": "Live CISA KEV + NVD CVE 2.0 prioritization with ransomware & BOD remediation SLAs",
+            "apify_url": "https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp",
+            "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/cisa-kev-nvd-radar-mcp",
+            "github_url": "https://github.com/allengoldon/cisa-kev-nvd-radar-mcp",
+        },
+        {
+            "slug": "container-image-osv-dockerhub-radar-mcp",
+            "name": "Docker Hub v2 + Google OSV & CISA KEV Container Image Radar MCP",
+            "purpose": "Live Docker Hub multi-arch digest drift & CycloneDX/Dockerfile OSV+KEV CVE audit",
+            "apify_url": "https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp",
+            "hosted_mcp_url": "https://mcp.apify.com/?actors=devpulse_labs/container-image-osv-dockerhub-radar-mcp",
+            "github_url": "https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp",
         },
     ],
     "free_web_studios": [
@@ -63,12 +81,14 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
             "name": "AI Search GEO/SEO Agency Delivery Kit",
             "price": "$29 Solo / $59 Agency",
             "url": "https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit",
+            "preview_url": "https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html",
         },
         {
             "kit_number": "#6",
-            "name": "DevSecOps & Vendor KYB Evidence Pack",
+            "name": "DevSecOps & Vendor KYB Evidence Pack (v1.1)",
             "price": "$29 Solo / $59 Team",
             "url": "https://havsoul.gumroad.com/l/devsecops-evidence-pack",
+            "preview_url": "https://allengoldon.github.io/previews/devsecops-compliance-dossier.html",
         },
         {
             "kit_number": "#11",
@@ -77,16 +97,53 @@ ECOSYSTEM_ATTRIBUTION: Dict[str, Any] = {
             "url": "https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro",
         },
         {
+            "kit_number": "#14",
+            "name": "US Regulatory Intelligence Kit (SEC EDGAR + Federal Register + OFAC KYB)",
+            "price": "$49 Solo / $99 Team",
+            "url": "https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack",
+            "preview_url": "https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html",
+        },
+        {
             "kit_number": "#15",
             "name": "AI Engineering FinOps & Provider SLA Control Pack",
             "price": "$39 Solo / $79 Team",
             "url": "https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack",
+            "preview_url": "https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html",
+        },
+        {
+            "kit_number": "#16",
+            "name": "EU XRechnung EN 16931 & Japan Qualified Invoice Automation Kit",
+            "price": "$39 Solo / $79 Team",
+            "url": "https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack",
+            "preview_url": "https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html",
         },
         {
             "kit_number": "Bundle",
             "name": "DevPulse All-Access Bundle",
             "price": "$99 Solo / $149 Agency Unlimited",
             "url": "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
+        },
+    ],
+    "technical_guides": [
+        {
+            "name": "GitHub Actions SARIF 2.1.0, OpenAPI & Dockerfile PR Gate Guide",
+            "url": "https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html",
+        },
+        {
+            "name": "CISA KEV, Container SBOM & SOC 2 Compliance Playbook",
+            "url": "https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html",
+        },
+        {
+            "name": "llms.txt & AI Crawler GEO Agency Audit Guide",
+            "url": "https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html",
+        },
+        {
+            "name": "LLM API Pricing, FinOps & Prompt-Caching CFO Guide",
+            "url": "https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html",
+        },
+        {
+            "name": "Germany XRechnung EN 16931 & Japan Qualified Invoice Guide",
+            "url": "https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html",
         },
     ],
 }
