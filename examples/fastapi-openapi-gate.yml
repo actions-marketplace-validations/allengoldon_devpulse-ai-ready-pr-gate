@@ -1,0 +1,61 @@
+# Ready-to-use GitHub Actions workflow: FastAPI / OpenAPI 3.x Breaking-Change & Secret PR Gate
+# Copy to .github/workflows/fastapi-openapi-gate.yml in your repository.
+name: FastAPI OpenAPI & Secret PR Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "app/**"
+      - "src/**"
+      - "docs/openapi*.json"
+      - ".github/workflows/fastapi-openapi-gate.yml"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  openapi-pr-gate:
+    name: OpenAPI Breaking Diff & Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+
+      # Optional: export your live FastAPI OpenAPI JSON on the fly before diffing:
+      # - name: Export current FastAPI OpenAPI spec
+      #   run: python3 -c "import json; from app.main import app; open('docs/openapi_current.json','w').write(json.dumps(app.openapi(), indent=2))"
+
+      - name: Run DevPulse AI-Ready PR Gate (OpenAPI + Secrets + SARIF)
+        id: pr_gate
+        uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+        with:
+          target-dir: "."
+          openapi-baseline: "docs/openapi_v1.json"
+          openapi-current: "docs/openapi_v2.json"
+          scan-secrets: "true"
+          scan-dockerfile: "false"
+          fail-on: "breaking,secrets"
+          exit-code: "1"
+          output-json: "devpulse-pr-gate-report.json"
+          output-markdown: "devpulse-pr-gate-summary.md"
+          output-sarif: "devpulse-pr-gate.sarif"
+          write-step-summary: "true"
+
+      - name: Upload SARIF 2.1.0 to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.pr_gate.outputs.report-sarif }}
+          category: "devpulse-fastapi-openapi-gate"
+
+      - name: Archive PR Gate JSON & Markdown Summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpulse-openapi-gate-report
+          path: |
+            devpulse-pr-gate-report.json
+            devpulse-pr-gate-summary.md
+          retention-days: 30

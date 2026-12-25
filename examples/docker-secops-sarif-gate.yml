@@ -1,0 +1,53 @@
+# Ready-to-use GitHub Actions workflow: Docker / Container Supply-Chain, Secrets & SSRF SARIF 2.1.0 PR Gate
+# Copy to .github/workflows/docker-secops-sarif-gate.yml in your repository.
+name: Docker Supply-Chain & SecOps SARIF PR Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  docker-secops-gate:
+    name: Dockerfile Hygiene, Secrets & SSRF (SARIF 2.1.0)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run DevPulse AI-Ready PR Gate (Dockerfile + Secrets + SSRF -> SARIF)
+        id: pr_gate
+        uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+        with:
+          target-dir: "."
+          scan-dockerfile: "true"
+          scan-secrets: "true"
+          fail-on: "dockerfile,secrets,ssrf"
+          exit-code: "1"
+          output-json: "devpulse-secops-report.json"
+          output-markdown: "devpulse-secops-summary.md"
+          output-sarif: "devpulse-secops.sarif"
+          write-step-summary: "true"
+
+      - name: Upload OASIS SARIF 2.1.0 to GitHub Security Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.pr_gate.outputs.report-sarif }}
+          category: "devpulse-docker-secops-gate"
+
+      - name: Archive 90-Day SOC 2 / Audit Evidence Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpulse-secops-pr-evidence
+          path: |
+            devpulse-secops-report.json
+            devpulse-secops-summary.md
+            devpulse-secops.sarif
+          retention-days: 90

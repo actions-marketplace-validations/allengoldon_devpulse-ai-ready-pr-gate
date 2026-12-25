@@ -454,6 +454,54 @@ class TestCliAndAttribution(unittest.TestCase):
             self.assertEqual(res["status"], "PASS")
             self.assertEqual(res["findings_count"], 0)
 
+    def test_example_workflow_templates_valid_and_match_action_inputs(self) -> None:
+        import re
+
+        action_text = (REPO_ROOT / "action.yml").read_text(encoding="utf-8")
+        inputs_block = action_text.split("inputs:\n", 1)[1].split("\noutputs:\n", 1)[0]
+        valid_inputs = set(re.findall(r"^  ([a-z0-9-]+):$", inputs_block, re.MULTILINE))
+        valid_fail_tokens = {"none", "default", "strict", "breaking", "headers", "secrets", "ssrf", "ai_readiness", "dockerfile"}
+
+        expected_workflows = {
+            "fastapi-openapi-gate.yml": ("openapi-baseline", "openapi-current", "breaking"),
+            "nextjs-csp-llms-gate.yml": ("headers-file", "llms-txt", "robots-txt", "ai_readiness"),
+            "docker-secops-sarif-gate.yml": ("scan-dockerfile", "dockerfile", "upload-sarif@v3"),
+        }
+        for fname, required_tokens in expected_workflows.items():
+            wf_path = REPO_ROOT / "examples" / fname
+            self.assertTrue(wf_path.is_file(), msg=f"Missing workflow template: {fname}")
+            txt = wf_path.read_text(encoding="utf-8")
+            self.assertIn("allengoldon/devpulse-ai-ready-pr-gate@v1", txt)
+            self.assertIn("security-events: write", txt)
+            self.assertIn("github/codeql-action/upload-sarif@v3", txt)
+            for tok in required_tokens:
+                self.assertIn(tok, txt, msg=f"{fname} missing expected token {tok}")
+
+            # Validate every key inside the action's `with:` block exists in action.yml inputs
+            in_gate_with = False
+            for line in txt.splitlines():
+                if "uses: allengoldon/devpulse-ai-ready-pr-gate@v1" in line:
+                    in_gate_with = True
+                    continue
+                if in_gate_with and re.match(r"^\s{6}-\s+name:", line):
+                    in_gate_with = False
+                    continue
+                if in_gate_with:
+                    m = re.match(r"^\s{10}([a-z0-9-]+):\s*(.*)$", line)
+                    if m:
+                        key, raw_val = m.group(1), m.group(2).strip().strip('"').strip("'")
+                        self.assertIn(key, valid_inputs, msg=f"{fname} uses unknown action.yml input: {key}")
+                        if key == "fail-on":
+                            for part in raw_val.split(","):
+                                self.assertIn(part.strip(), valid_fail_tokens, msg=f"{fname} invalid fail-on token: {part}")
+
+        # Verify Marketplace 30s guide & README links exist
+        guide = REPO_ROOT / "docs" / "GITHUB_MARKETPLACE_PUBLISH_30S.md"
+        self.assertTrue(guide.is_file())
+        guide_txt = guide.read_text(encoding="utf-8")
+        self.assertIn("Publish this Action to the GitHub Marketplace", guide_txt)
+        self.assertIn("https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate", guide_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -28,7 +28,7 @@ def _normalize_uri(raw: str) -> str:
 def build_sarif_report(report: Dict[str, Any]) -> Dict[str, Any]:
     """Convert a DevPulse AI-Ready PR Gate JSON report into a valid SARIF 2.1.0 document."""
     checks = report.get("checks") or {}
-    version = str(report.get("version") or "0.2.0")
+    version = str(report.get("version") or "0.2.1")
 
     rules_by_id: Dict[str, Dict[str, Any]] = {}
     results: List[Dict[str, Any]] = []

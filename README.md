@@ -1,10 +1,39 @@
 # DevPulse AI-Ready PR Gate (`allengoldon/devpulse-ai-ready-pr-gate@v1`)
 
-**Zero-dependency Python 3.9+ reusable GitHub Composite Action** that runs **four deterministic offline CI checks** on every pull request — zero network calls, zero third-party packages, zero telemetry, native **OASIS SARIF 2.1.0** output for GitHub Code Scanning, and configurable exit-code gating.
+**Zero-dependency Python 3.9+ reusable GitHub Composite Action** that blocks broken OpenAPI specs, weak CSP/security headers (`A+`–`F`), missing `llms.txt` / blocked AI crawlers, hardcoded secrets/SSRF risks, and unpinned/root `Dockerfile`s on every pull request — with **0 pip dependencies, 0 outbound network calls, native OASIS SARIF 2.1.0 Code Scanning export**, and instant **`$GITHUB_STEP_SUMMARY`** reports.
 
-> **Need Client-Ready White-Label HTML/PDF Compliance, FinOps & GEO Deliverables?**  
-> Preview all **5 live printable outputs** (`Cmd/Ctrl+P` → PDF) before upgrading: [**DevSecOps & SOC 2 Dossier**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) ([`$29/$59`](https://havsoul.gumroad.com/l/devsecops-evidence-pack)) · [**AI Search GEO Agency Report**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) ([`$29/$59`](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit)) · [**AI FinOps CFO Dossier**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) ([`$39/$79`](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)) · [**EU XRechnung & JP E-Invoice Audit**](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html) ([`$39/$79`](https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack)) · [**US SEC/FR Regulatory Dossier**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html) ([`$49/$99`](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack)) · [**All-Access Bundle (`$99/$149`)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)  
-> **Technical Playbooks:** [**GitHub Actions SARIF, OpenAPI & Dockerfile PR Gate Guide**](https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html) · [**CISA KEV, SBOM & SOC 2 Playbook**](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html) · [**llms.txt & AI Crawler GEO Guide**](https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html) · [**LLM FinOps CFO Guide**](https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html) · [**EU XRechnung & JP E-Invoice Guide**](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html)
+> **30-Second Setup:** Drop `uses: allengoldon/devpulse-ai-ready-pr-gate@v1` into your workflow — or copy a ready-to-run template from [`examples/`](./examples/):
+> - **FastAPI / OpenAPI 3.x APIs:** [`examples/fastapi-openapi-gate.yml`](./examples/fastapi-openapi-gate.yml)
+> - **Next.js / Vercel / Cloudflare Pages (CSP + `llms.txt`):** [`examples/nextjs-csp-llms-gate.yml`](./examples/nextjs-csp-llms-gate.yml)
+> - **Docker Microservices & SecOps SARIF 2.1.0:** [`examples/docker-secops-sarif-gate.yml`](./examples/docker-secops-sarif-gate.yml)
+
+---
+
+## Real `$GITHUB_STEP_SUMMARY` Output on Every PR (Zero Setup)
+
+Every PR automatically receives a clean Markdown summary table (plus inline GitHub Code Scanning annotations when uploading `devpulse-pr-gate.sarif`):
+
+```markdown
+# DevPulse AI-Ready PR Gate — ✅ PASS
+
+- **Gate Policy (`--fail-on`)**: `ai_readiness, breaking, dockerfile, headers, secrets, ssrf`
+- **Gate Result**: `PASSED` (exit code `0`)
+
+| Check | Status | Key Metric | Details |
+| --- | --- | --- | --- |
+| 1. OpenAPI 3.x Breaking Diff | ✅ PASS | `0` breaking | Checked local $ref & allOf schemas |
+| 2. CSP & Security Headers | ✅ PASS | Grade `A+` (100 / 100) | Graded 1 route block(s) in _headers: overall A+ (100/100) |
+| 3a. AI Readiness (`llms.txt` / `robots.txt`) | ✅ PASS | Score `95/100` | AI Readiness score 95/100 (llms.txt=yes, robots.txt=yes) |
+| 3b. Hardcoded Secrets & SSRF Scan | ✅ PASS | `0` crit/high (`0` total) | Scanned 19 file(s): 0 finding(s) |
+| 4. Dockerfile & Container Hygiene | ✅ PASS | `0` crit/high (`0` total) | Digest-pinned base image, non-root USER, 0 pipe-to-shell |
+```
+
+> **Want Real-Time IDE Diagnostics or Printable Client/Auditor White-Label PDFs?**
+> - **Catch issues before `git push` in VS Code / Cursor / Windsurf:** [**DevPulse MCP & OpenAPI Guardian Pro (`$29` / `$59`)**](https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro)
+> - **Generate White-Label SOC 2, Container SBOM & CISA KEV PDF Dossiers:** [**DevSecOps & Vendor KYB Evidence Pack (`$29` / `$59`)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) · [**Live PDF Preview**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)
+> - **Save 60%+ Across All 4 B2B Engineering Kits + Unified Runner:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **All 5 Live Printable White-Label Previews (`Cmd/Ctrl+P` → PDF):** [DevSecOps](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) · [AI GEO](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) · [AI FinOps CFO](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html) · [EU XRechnung & JP E-Invoice](https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html) · [US SEC/OFAC RegTech](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)
+> - **Technical Playbooks:** [**GitHub Actions SARIF, OpenAPI & Dockerfile PR Gate Guide**](https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html) · [**CISA KEV, SBOM & SOC 2 Playbook**](https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html) · [**llms.txt & AI Crawler GEO Guide**](https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html) · [**LLM FinOps CFO Guide**](https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html) · [**EU XRechnung & JP E-Invoice Guide**](https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html)
 
 ---
 
